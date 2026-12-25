@@ -3,128 +3,751 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Masahide Fujimoto — Works</title>
+  <title>Masahide Fujimoto | Composition &amp; Piano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0f14;
-      --fg: #e7e9ee;
-      --muted: #8b93a3;
-      --line: #232936;
-      --accent: #d6b36a;
+      --bg-deep: #070b14;
+      --bg-surface: #0e1422;
+      --bg-card: rgba(17, 25, 43, 0.72);
+      --text-primary: #f1efe9;
+      --text-muted: #9aa3b8;
+      --gold: #d6b67c;
+      --gold-soft: rgba(214, 182, 124, 0.22);
+      --border: rgba(241, 239, 233, 0.1);
+      --font-display: 'Cormorant Garamond', 'Noto Serif JP', serif;
+      --font-jp-serif: 'Noto Serif JP', serif;
+      --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
-      line-height: 1.7;
+      padding: 0;
     }
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 72px 24px 96px;
+
+    html {
+      scroll-behavior: smooth;
     }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #131d33 0%, var(--bg-deep) 60%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
     header {
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 28px;
-      margin-bottom: 48px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.65);
+      border-bottom: 1px solid var(--border);
     }
-    .kicker {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--accent);
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.85rem;
       letter-spacing: 0.08em;
     }
-    h1 {
-      margin: 10px 0 6px;
-      font-size: clamp(28px, 5vw, 44px);
-      font-weight: 500;
-      letter-spacing: 0.04em;
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
     }
-    .sub { color: var(--muted); margin: 0; }
-    .track {
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 1.75rem 4rem;
+      overflow: hidden;
     }
-    .track-title { font-size: 18px; }
-    .track-meta {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--muted);
+
+    #wave-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.85;
     }
-    button {
-      background: transparent;
-      color: var(--fg);
-      border: 1px solid var(--line);
-      padding: 6px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      background: rgba(214, 182, 124, 0.06);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.5vw, 5.1rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle-jp {
+      font-family: var(--font-jp-serif);
+      font-size: 1rem;
+      letter-spacing: 0.28em;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: rgba(241, 239, 233, 0.86);
+      max-width: 38rem;
+      margin: 0 auto 2.6rem;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.85rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
       cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.28s ease;
     }
-    button:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e2c792, #b89252);
+      color: #0b0f19;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(214, 182, 124, 0.28);
+    }
+
+    .btn-ghost {
+      border-color: var(--border);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 5.5rem 1.75rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .section-head span {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* Works Grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-soft);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .artwork {
+      position: relative;
+      height: 210px;
+      background: #0a101d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .artwork svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .work-body {
+      padding: 1.5rem 1.6rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .work-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .work-title-jp {
+      font-family: var(--font-jp-serif);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .work-desc {
+      font-size: 0.9rem;
+      color: rgba(241, 239, 233, 0.82);
+      margin-bottom: 1.35rem;
+      flex: 1;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(214, 182, 124, 0.12);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .play-btn:hover,
+    .play-btn.playing {
+      background: var(--gold);
+      color: #090d16;
+    }
+
+    .bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 24px;
+      flex: 1;
+    }
+
+    .bars i {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(214, 182, 124, 0.35);
+      transition: height 0.15s ease, background 0.2s ease;
+    }
+
+    .bars.active i {
+      background: var(--gold);
+      animation: eq 0.9s infinite ease-in-out;
+    }
+
+    .bars i:nth-child(2n) { animation-delay: 0.15s; }
+    .bars i:nth-child(3n) { animation-delay: 0.3s; }
+    .bars i:nth-child(4n) { animation-delay: 0.45s; }
+
+    @keyframes eq {
+      0%, 100% { height: 5px; }
+      50% { height: 22px; }
+    }
+
+    .duration {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: rgba(241, 239, 233, 0.86);
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+    }
+
+    .quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--gold);
+      border-left: 2px solid var(--gold);
+      padding-left: 1.2rem;
+      margin: 1.8rem 0;
+    }
+
+    .specs {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+    }
+
+    .specs h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 1.1rem;
+      color: var(--gold);
+    }
+
+    .specs dl {
+      display: grid;
+      gap: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .specs dt {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .specs dd {
+      color: var(--text-primary);
+    }
+
+    /* Footer */
     footer {
-      margin-top: 56px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.75rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .socials a {
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      font-size: 0.85rem;
+      transition: color 0.25s ease;
+    }
+
+    .socials a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 820px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        gap: 1.1rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="kicker">KYOTO / PIANO &amp; FORMAL STRUCTURE</div>
-      <h1>藤本真秀</h1>
-      <p class="sub">対位法・和声・数理的な反復を軸にした小品集（GitHub Pages テスト）</p>
-    </header>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">M. FUJIMOTO <span>✦</span></a>
+      <nav>
+        <a href="#works">Works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Links</a>
+      </nav>
+    </div>
+  </header>
 
-    <main>
-      <div class="track">
-        <div>
-          <div class="track-title">No. 1 — e^(iπ) + 1</div>
-          <div class="track-meta">C maj7 → F#dim7 / 01:12</div>
+  <main id="top">
+    <section class="hero">
+      <canvas id="wave-canvas"></canvas>
+      <div class="hero-content">
+        <span class="eyebrow">Kyoto · Composition &amp; Piano</span>
+        <h1>Order in Silence,<br />Warmth in Resonance.</h1>
+        <p class="subtitle-jp">藤本 真秀 — 静謐な数理と、余韻の残る和声</p>
+        <p class="hero-lead">
+          理学部出身のピアニスト・作曲家によるソロ作品集。対称性や収束といった数理の美意識を、
+          夜更けのピアノと微細な残響へと翻訳しています。
+        </p>
+        <div class="hero-actions">
+          <a href="#works" class="btn btn-primary">Listen to Works</a>
+          <a href="#about" class="btn btn-ghost">Philosophy</a>
         </div>
-        <button data-notes="261.63,329.63,392.00,493.88">Play</button>
       </div>
-      <div class="track">
-        <div>
-          <div class="track-title">No. 2 — 02:00 雨音</div>
-          <div class="track-meta">A minor / arpeggio sketch</div>
-        </div>
-        <button data-notes="220.00,261.63,329.63,440.00">Play</button>
-      </div>
-    </main>
+    </section>
 
-    <footer>
-      <span id="status">READY</span> · Sakyo, Kyoto
-    </footer>
-  </div>
+    <section id="works">
+      <div class="section-head">
+        <h2>Featured Works</h2>
+        <span>Selected Pieces</span>
+      </div>
+
+      <div class="works-grid">
+        <!-- Track 1 -->
+        <article class="work-card">
+          <div class="artwork">
+            <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="200" cy="110" r="78" stroke="rgba(214,182,124,0.28)" stroke-width="1" />
+              <circle cx="200" cy="110" r="52" stroke="rgba(214,182,124,0.55)" stroke-width="1.2" stroke-dasharray="4 4" />
+              <circle cx="200" cy="110" r="18" stroke="#d6b67c" stroke-width="1.5" />
+              <line x1="122" y1="110" x2="278" y2="110" stroke="rgba(241,239,233,0.22)" />
+              <line x1="200" y1="32" x2="200" y2="188" stroke="rgba(241,239,233,0.22)" />
+              <circle cx="278" cy="110" r="4" fill="#d6b67c" />
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-meta">No. 01 · Solo Piano</div>
+            <h3 class="work-title">Euler’s Nocturne</h3>
+            <p class="work-title-jp">オイラーの夜想曲</p>
+            <p class="work-desc">
+              複素平面上の回転をモチーフにした三拍子の小品。緊張と解放が循環する、静かな導入曲。
+            </p>
+            <div class="player-row">
+              <button class="play-btn" data-track="0" aria-label="Play Euler's Nocturne">▶</button>
+              <div class="bars" id="bars-0"></div>
+              <span class="duration">02:48</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Track 2 -->
+        <article class="work-card">
+          <div class="artwork">
+            <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 155 Q 130 55, 200 115 T 360 85" stroke="#d6b67c" stroke-width="1.6" />
+              <path d="M40 170 Q 135 80, 200 132 T 360 108" stroke="rgba(214,182,124,0.38)" stroke-width="1" />
+              <circle cx="200" cy="115" r="5" fill="#f1efe9" />
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-meta">No. 02 · Ambient Piano</div>
+            <h3 class="work-title">Rain at 2:00 AM</h3>
+            <p class="work-title-jp">深夜二時の雨と残響</p>
+            <p class="work-desc">
+              左京区の窓辺に落ちる雨粒のテンポを基準にしたミニマルなアルペジオ。余白の呼吸を重視。
+            </p>
+            <div class="player-row">
+              <button class="play-btn" data-track="1" aria-label="Play Rain at 2:00 AM">▶</button>
+              <div class="bars" id="bars-1"></div>
+              <span class="duration">03:34</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Track 3 -->
+        <article class="work-card">
+          <div class="artwork">
+            <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="200,34 276,166 124,166" stroke="rgba(214,182,124,0.55)" stroke-width="1.2" />
+              <polygon points="200,186 276,54 124,54" stroke="rgba(241,239,233,0.24)" stroke-width="1" />
+              <circle cx="200" cy="110" r="26" stroke="#d6b67c" stroke-width="1.4" />
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-meta">No. 03 · Neo-Classical</div>
+            <h3 class="work-title">Convergence in D</h3>
+            <p class="work-title-jp">調和の収束（ニ長調）</p>
+            <p class="work-desc">
+              分散した和音が少しずつ倍音へ収束していく終曲。知性と温度のバランスを形にした一作。
+            </p>
+            <div class="player-row">
+              <button class="play-btn" data-track="2" aria-label="Play Convergence in D">▶</button>
+              <div class="bars" id="bars-2"></div>
+              <span class="duration">04:12</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <h2>About</h2>
+        <span>Profile &amp; Notes</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            京都を拠点に、クラシックと現代音楽の語法をベースとした作曲・ピアノ演奏を行っています。
+            数式が持つ無駄のない構造と、生音が部屋に溶けるときのわずかな濁り——その境界線を探るのが制作の核です。
+          </p>
+          <blockquote class="quote">
+            “Elegance is what remains after every unnecessary note is removed.”
+          </blockquote>
+          <p>
+            本ページはGitHub公開テスト用のプロトタイプです。試聴ボタンではWeb Audio APIによる簡易シンセシスで
+            各曲の和声スケッチを再生できます。
+          </p>
+        </div>
+
+        <aside class="specs">
+          <h3>Atelier Notes</h3>
+          <dl>
+            <div>
+              <dt>Composer / Pianist</dt>
+              <dd>藤本 真秀（Masahide Fujimoto）</dd>
+            </div>
+            <div>
+              <dt>Base</dt>
+              <dd>Sakyo Ward, Kyoto</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Solo Piano, Harmonic Studies, Generative Scores</dd>
+            </div>
+            <div>
+              <dt>Distribution</dt>
+              <dd>TuneCore Japan (Planned / Demo)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="socials">
+      <a href="https://www.tunecore.co.jp/" target="_blank" rel="noreferrer">TuneCore</a>
+      <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
+    </div>
+    <p>© 2026 Masahide Fujimoto. Built as a GitHub Pages prototype.</p>
+  </footer>
 
   <script>
-    let ctx;
-    document.querySelectorAll("button[data-notes]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-        const freqs = btn.dataset.notes.split(",").map(Number);
-        const now = ctx.currentTime;
-        freqs.forEach((f, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(f, now + i * 0.14);
-          gain.gain.setValueAtTime(0.001, now + i * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.14 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 1.4);
-          osc.connect(gain).connect(ctx.destination);
-          osc.start(now + i * 0.14);
-          osc.stop(now + i * 0.14 + 1.45);
-        });
-        document.getElementById("status").textContent = "PLAYING " + btn.dataset.notes;
+    // Background harmonic wave animation
+    const canvas = document.getElementById('wave-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, t = 0;
+
+    function resize() {
+      width = canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+      height = canvas.height = canvas.offsetHeight * window.devicePixelRatio;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function drawWaves() {
+      ctx.clearRect(0, 0, width, height);
+      const lines = [
+        { amp: 28 * devicePixelRatio, freq: 0.0045, speed: 0.012, alpha: 0.35, color: '#d6b67c' },
+        { amp: 18 * devicePixelRatio, freq: 0.007, speed: -0.009, alpha: 0.2, color: '#f1efe9' },
+        { amp: 42 * devicePixelRatio, freq: 0.0028, speed: 0.006, alpha: 0.14, color: '#8ba4d0' }
+      ];
+
+      lines.forEach((line, idx) => {
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 8) {
+          const y =
+            height * 0.52 +
+            Math.sin(x * line.freq + t * (idx + 1) * 0.6 + line.speed * 40) * line.amp *
+            Math.sin(x / width * Math.PI);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = line.color;
+        ctx.globalAlpha = line.alpha;
+        ctx.lineWidth = 1.3 * devicePixelRatio;
+        ctx.stroke();
+      });
+
+      ctx.globalAlpha = 1;
+      t += 0.016;
+      requestAnimationFrame(drawWaves);
+    }
+    drawWaves();
+
+    // Build visualizer bars
+    const BAR_COUNT = 22;
+    document.querySelectorAll('.bars').forEach((container) => {
+      for (let i = 0; i < BAR_COUNT; i++) {
+        container.appendChild(document.createElement('i'));
+      }
+    });
+
+    // Web Audio API chord sketches
+    const sketches = [
+      [261.63, 329.63, 392.00, 493.88, 587.33], // Cmaj9
+      [220.00, 261.63, 329.63, 392.00, 440.00], // Am7
+      [293.66, 369.99, 440.00, 554.37, 659.25]  // Dmaj9
+    ];
+
+    let audioCtx = null;
+    let timerId = null;
+    let activeTrack = null;
+
+    function stopPlayback() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      document.querySelectorAll('.play-btn').forEach((b) => {
+        b.classList.remove('playing');
+        b.textContent = '▶';
+      });
+      document.querySelectorAll('.bars').forEach((el) => el.classList.remove('active'));
+      activeTrack = null;
+    }
+
+    function playNote(freq, duration = 1.6) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.07, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    document.querySelectorAll('.play-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.track);
+        if (activeTrack === idx) {
+          stopPlayback();
+          return;
+        }
+        stopPlayback();
+        activeTrack = idx;
+        btn.classList.add('playing');
+        btn.textContent = '❚❚';
+        document.getElementById(`bars-${idx}`).classList.add('active');
+
+        const notes = sketches[idx];
+        let step = 0;
+        playNote(notes[0], 2.0);
+
+        timerId = setInterval(() => {
+          step = (step + 1) % notes.length;
+          playNote(notes[step], 1.8);
+        }, 520);
       });
     });
   </script>
