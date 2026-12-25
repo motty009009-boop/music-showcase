@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masahide Fujimoto — Works</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --fg: #e7e9ee;
+      --muted: #8b93a3;
+      --line: #232936;
+      --accent: #d6b36a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 72px 24px 96px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 28px;
+      margin-bottom: 48px;
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+    h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .sub { color: var(--muted); margin: 0; }
+    .track {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .track-title { font-size: 18px; }
+    .track-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    button {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 56px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">KYOTO / PIANO &amp; FORMAL STRUCTURE</div>
+      <h1>藤本真秀</h1>
+      <p class="sub">対位法・和声・数理的な反復を軸にした小品集（GitHub Pages テスト）</p>
+    </header>
+
+    <main>
+      <div class="track">
+        <div>
+          <div class="track-title">No. 1 — e^(iπ) + 1</div>
+          <div class="track-meta">C maj7 → F#dim7 / 01:12</div>
+        </div>
+        <button data-notes="261.63,329.63,392.00,493.88">Play</button>
+      </div>
+      <div class="track">
+        <div>
+          <div class="track-title">No. 2 — 02:00 雨音</div>
+          <div class="track-meta">A minor / arpeggio sketch</div>
+        </div>
+        <button data-notes="220.00,261.63,329.63,440.00">Play</button>
+      </div>
+    </main>
+
+    <footer>
+      <span id="status">READY</span> · Sakyo, Kyoto
+    </footer>
+  </div>
+
+  <script>
+    let ctx;
+    document.querySelectorAll("button[data-notes]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        const freqs = btn.dataset.notes.split(",").map(Number);
+        const now = ctx.currentTime;
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 1.4);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 1.45);
+        });
+        document.getElementById("status").textContent = "PLAYING " + btn.dataset.notes;
+      });
+    });
+  </script>
+</body>
+</html>
